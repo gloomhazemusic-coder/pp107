@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Descargas — TEAC 144 Autónomo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111215;
+        --panel: #191b20;
+        --border: #2c303a;
+        --text: #f3f1ec;
+        --muted: #a6aab5;
+        --accent: #e59a32;
+        --accent-hover: #f0ab48;
+        --ok: #4cc38a;
+        --err: #f26d6d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+        padding: 32px 20px;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        letter-spacing: 0.02em;
+      }
+      .subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .note {
+        background: #1f1b14;
+        border: 1px solid #4d3b1e;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 24px;
+        font-size: 13px;
+        color: #ead3ac;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+      }
+      .card-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .filename {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .size {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .desc {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      .sha {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        color: #b8bcc7;
+        word-break: break-all;
+        background: #121418;
+        border: 1px solid #262932;
+        border-radius: 6px;
+        padding: 7px 10px;
+        margin-bottom: 12px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #14120e;
+      }
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .btn-secondary:hover {
+        border-color: var(--accent);
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status.ok {
+        color: var(--ok);
+      }
+      .status.err {
+        color: var(--err);
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      a.back {
+        color: var(--accent);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Entregables TEAC 144 Autónomo</h1>
+      <p class="subtitle">
+        Descarga directa desde la sesión autenticada de Google AI Studio (mismo origen, sin alterar archivos ni el código fuente de C.A.S.E.).
+      </p>
+
+      <div class="note">
+        <strong>¿Por qué daba 403 al abrir la URL directa?</strong> El dominio de vista previa
+        <code>ais-dev-*.run.app</code> exige la cookie particionada de sesión de AI Studio dentro del marco de vista previa. Al abrir esta página dentro del panel de vista previa (o tras publicar la app), los enlaces se descargan en la misma sesión.
+      </div>
+
+      <div id="list"></div>
+
+      <footer>
+        <p>Si el navegador bloquea una descarga desde el iframe, usá el panel <strong>Files</strong> de AI Studio (carpeta <code>public/</code>) o publicá la aplicación desde el botón <strong>Publish</strong>.</p>
+        <p><a class="back" href="./">← Volver a la aplicación</a></p>
+      </footer>
+    </div>
+
+    <script>
+      const FILES = [
+        {
+          name: 'TEAC144_AUTONOMO_VALIDADO.zip',
+          desc: 'Código fuente autónomo validado del TEAC 144 (424 archivos, 34/34 pruebas PASS, sin node_modules ni dist/).',
+          bytes: 3911072,
+          sha256: '5bd39fd6745ecdd5c09848c35c05e4e6a80fb7d30d6209bceb0fe29facea2e69',
+        },
+        {
+          name: 'TEAC144_SETUP.exe',
+          desc: 'Instalador Windows NSIS Unicode por usuario con desinstalador, accesos directos e icono TEAC 144 (offline).',
+          bytes: 85990148,
+          sha256: '3e4f6654279254765908fb9929053b2746d3ca3af13d5ae376609a009fe8c797',
+        },
+        {
+          name: 'TEAC144_PORTABLE.exe',
+          desc: 'Ejecutable portable Windows x64 sin instalación; persiste sesiones en TEAC144_DATA junto al binario (offline).',
+          bytes: 78595161,
+          sha256: '962c561c0adc7003d17b50547da1332d761aaa9240221aa801b47c1d85ecefc5',
+        },
+      ];
+
+      function fmtSize(n) {
+        return `${(n / 1048576).toFixed(2)} MiB (${n.toLocaleString('es-AR')} bytes)`;
+      }
+
+      async function verifyAndDownload(file, statusEl, btnEl) {
+        btnEl.disabled = true;
+        statusEl.className = 'status';
+        statusEl.textContent = 'Descargando y verificando SHA-256...';
+        try {
+          const res = await fetch(`./${file.name}`, { credentials: 'same-origin' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const buf = await res.arrayBuffer();
+          const digest = await crypto.subtle.digest('SHA-256', buf);
+          const hex = Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, '0'))
+            .join('');
+          if (buf.byteLength !== file.bytes || hex !== file.sha256) {
+            throw new Error(`Mismatch: ${buf.byteLength} bytes, ${hex}`);
+          }
+          const url = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' }));
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          statusEl.className = 'status ok';
+          statusEl.textContent = 'SHA-256 verificado y descarga iniciada.';
+        } catch (err) {
+          statusEl.className = 'status err';
+          statusEl.textContent = `No se pudo verificar/descargar: ${err.message}`;
+        } finally {
+          btnEl.disabled = false;
+        }
+      }
+
+      const list = document.getElementById('list');
+      for (const file of FILES) {
+        const card = document.createElement('section');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-head">
+            <span class="filename">${file.name}</span>
+            <span class="size">${fmtSize(file.bytes)}</span>
+          </div>
+          <p class="desc">${file.desc}</p>
+          <div class="sha">SHA-256: ${file.sha256}</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./${file.name}" download="${file.name}">Descargar</a>
+            <button type="button" class="btn btn-secondary">Verificar SHA-256 y descargar</button>
+            <span class="status" aria-live="polite"></span>
+          </div>
+        `;
+        const btn = card.querySelector('button');
+        const statusEl = card.querySelector('.status');
+        btn.addEventListener('click', () => verifyAndDownload(file, statusEl, btn));
+        list.appendChild(card);
+      }
+    </script>
+  </body>
+</html>
